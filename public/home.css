@@ -694,3 +694,8 @@ footer {
 .go-app img { height:52px; width:auto; }
 .go-app:hover { text-decoration:none; border-color:rgba(255,255,255,.3); }
 .is-ios .go-app { display:none; }
+
+/* Six cards: 3 x 2 on desktop instead of 5 + 1. */
+@media (min-width: 900px) {
+  .versions-grid.games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

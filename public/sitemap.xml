@@ -189,9 +189,12 @@
 
   <url>
     <loc>https://www.onlinekingscup.com/kings-cup-alternative-rules/</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.onlinekingscup.com/images/kings-cup-alternative-rules-chart.png</image:loc>
+    </image:image>
   </url>
 
   <url>
@@ -210,9 +213,12 @@
 
   <url>
     <loc>https://www.onlinekingscup.com/kings-cup-house-rules/</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.onlinekingscup.com/images/kings-cup-house-rules-sheet.png</image:loc>
+    </image:image>
   </url>
 
   <url>

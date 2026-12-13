@@ -25,7 +25,7 @@ const RULES = {
     '10':    { badge:'CATEGORIES',      name:'Categories',         desc:'Name a category. Go clockwise naming items in it. First to fail drinks.' },
     'J':     { badge:'NEVER EVER',      name:'Never Have I Ever',  desc:'Say something you\'ve never done. Everyone who HAS done it drinks.' },
     'Q':     { badge:'Q MASTER',        name:'Question Master',    desc:'You are Question Master until the next Queen. If someone answers your question, they drink.' },
-    'K':     { badge:"KING'S CUP",      name:"King's Cup",         desc:'Pour some of your drink into the King\'s Cup. The 4th King drawn must drink the whole cup!' },
+    'K':     { badge:"KING'S CUP",      name:"King's Cup",         desc:'Add a splash to the King\'s Cup. The 4th King takes the finale: a sip from the cup or a fun dare.' },
     'Joker': { badge:'WILD CARD',       name:'Wild Card',          desc:'Make up any rule. Everyone must follow it until the next Joker is drawn.' },
   },
   funny: {
@@ -41,14 +41,14 @@ const RULES = {
     '10':    { badge:'IMPRESSION',      name:'Impressions',        desc:'Best celebrity impression. Group votes — worst one drinks.' },
     'J':     { badge:'WYR',             name:'Would You Rather',   desc:'Pose a "Would You Rather" to the group. The minority drinks.' },
     'Q':     { badge:'MIME MASTER',     name:'Mime Master',        desc:'Communicate only through mime until the next Queen. Speak? Drink.' },
-    'K':     { badge:"KING'S CUP",      name:"King's Cup",         desc:'Pour into the King\'s Cup. The 4th King must drink the whole cup!' },
+    'K':     { badge:"KING'S CUP",      name:"King's Cup",         desc:'Add a splash to the King\'s Cup. The 4th King picks: a sip from the cup or the silliest dare the group can think of.' },
     'Joker': { badge:'REVERSE!',        name:'Reverse Everything', desc:'All current special rules are cancelled. Pure chaos!' },
   },
   college: {
-    'A':     { badge:'WATERFALL',       name:'Hard Waterfall',     desc:'Waterfall — count to 10 before the drawer can stop. Last one is a legend.' },
-    '2':     { badge:'GIVE 2',          name:'Give 2',             desc:'Give 2 drinks to any player(s) of your choice.' },
-    '3':     { badge:'TAKE 3',          name:'Take 3',             desc:'You drink 3. No excuses.' },
-    '4':     { badge:'SOCIAL',          name:'Social',             desc:'Everyone drinks! Raise those glasses.' },
+    'A':     { badge:'WATERFALL',       name:'Big Waterfall',      desc:'Everyone starts with small sips. The drawer stops first, then clockwise. Stop early any time.' },
+    '2':     { badge:'GIVE 2',          name:'Give 2',             desc:'Give 2 sips — or 2 points — to any player(s) of your choice.' },
+    '3':     { badge:'TAKE 3',          name:'Take 3',             desc:'Take 3 small sips, or swap them for a quick dare.' },
+    '4':     { badge:'SOCIAL',          name:'Social',             desc:'Cheers! Everyone raises a glass and takes a sip.' },
     '5':     { badge:'GUYS',            name:'Guys',               desc:'All guys drink.' },
     '6':     { badge:'GIRLS',           name:'Girls',              desc:'All girls drink.' },
     '7':     { badge:'HEAVEN',          name:'Heaven',             desc:'Last to raise their hand drinks.' },
@@ -57,7 +57,7 @@ const RULES = {
     '10':    { badge:'CATEGORIES',      name:'Categories',         desc:'Name a category. Go around — fail? Drink.' },
     'J':     { badge:'THUMB MASTER',    name:'Thumb Master',       desc:'Put thumb on table anytime. Last to notice drinks. Keep power until next Jack.' },
     'Q':     { badge:'Q MASTER',        name:'Question Master',    desc:'If they answer your question, they drink. Lasts until next Queen.' },
-    'K':     { badge:"KING'S CUP",      name:"King's Cup",         desc:'Pour into the King\'s Cup. 4th King? Chug it all.' },
+    'K':     { badge:"KING'S CUP",      name:"King's Cup",         desc:'Add a splash to the King\'s Cup. 4th King? Take a sip from the cup or do a group dare.' },
     'Joker': { badge:'MAKE A RULE',     name:'Make a Rule',        desc:'Create a rule for the rest of the game. Break it = drink.' },
   },
   couples: {
@@ -71,9 +71,9 @@ const RULES = {
     '8':     { badge:"COUPLE'S BET",    name:"Couple's Bet",       desc:'Your partner guesses your answer to a personal question. Wrong? They drink.' },
     '9':     { badge:'RHYME',           name:'Bust a Rhyme',       desc:'Say a word, rhyme clockwise. Fail? Drink.' },
     '10':    { badge:'THIS OR THAT',    name:'This or That',       desc:'Pose a preference question. Whoever changed their answer drinks.' },
-    'J':     { badge:'DARE',            name:'Dare',               desc:'Dare your partner something cute or funny. Refuse? Drink double.' },
+    'J':     { badge:'DARE',            name:'Dare',               desc:'Dare your partner something cute or funny. Refuse? Take a sip instead.' },
     'Q':     { badge:'STARE CONTEST',   name:'Stare Contest',      desc:'Stare into your partner\'s eyes. First to laugh or look away drinks.' },
-    'K':     { badge:"KING'S CUP",      name:"King's Cup",         desc:'Pour into the King\'s Cup. The couple who draws the 4th King both drink it.' },
+    'K':     { badge:"KING'S CUP",      name:"King's Cup",         desc:'Pour into the King\'s Cup. The couple who draws the 4th King share a sip or a dare.' },
     'Joker': { badge:'SWAP DRINKS',     name:'Swap Drinks',        desc:'Everyone swaps their drink with their partner right now.' },
   },
   family: {
@@ -97,7 +97,7 @@ const RULES = {
 const VERSIONS = [
   { id:'classic', icon:'🃏', name:'Classic',  desc:'The original Kings Cup rules everyone knows' },
   { id:'funny',   icon:'🤣', name:'Funny',    desc:'Silly twists and hilarious challenges' },
-  { id:'college', icon:'🎓', name:'College',  desc:'More intense rules for experienced players' },
+  { id:'college', icon:'🎓', name:'College',  desc:'Bolder party rules, faster rounds' },
   { id:'couples', icon:'💑', name:'Couples',  desc:'Romantic rules for you and your partner' },
   { id:'family',  icon:'👨‍👩‍👧', name:'Family',  desc:'No drinks — fun challenges for all ages' },
 ];
@@ -413,7 +413,7 @@ function revealCard(c) {
   const {s,v}=G.deck.pop(); G.hasDrawn=true;
   if(v==='K'){
     G.kingsDrawn++; refreshKings(); snd_king();
-    gToast(G.kingsDrawn<4?`👑 King! ${4-G.kingsDrawn} more to fill the cup`:'👑 4th King! Drink the whole cup!');
+    gToast(G.kingsDrawn<4?`👑 King! ${4-G.kingsDrawn} more to fill the cup`:'👑 4th King! Take a sip from the cup or do a dare!');
   } else if(v==='Joker'){ snd_joker(); } else { snd_flip(); }
   paintCard(s,v); refreshRem();
   setTimeout(()=>{
@@ -483,36 +483,6 @@ function gToast(msg) {
 
 /* Init */
 gRenderVersions();
-
-/* Footer partner badges - scroll rail */
-(function () {
-  var rail = document.querySelector('.footer-partner-rail');
-  if (!rail) return;
-  var track = rail.querySelector('.footer-partner-badges');
-  var btns  = rail.querySelectorAll('.footer-partner-nav');
-
-  function sync() {
-    var max = track.scrollWidth - track.clientWidth;
-    rail.dataset.scrollable = max > 4 ? 'true' : 'false';
-    btns[0].disabled = track.scrollLeft <= 2;
-    btns[1].disabled = track.scrollLeft >= max - 2;
-  }
-  function step() { return Math.max(180, track.clientWidth * 0.8); }
-
-  Array.prototype.forEach.call(btns, function (btn) {
-    btn.addEventListener('click', function () {
-      track.scrollBy({ left: step() * Number(btn.dataset.dir), behavior: 'smooth' });
-    });
-  });
-  track.addEventListener('scroll', sync, { passive: true });
-  window.addEventListener('resize', sync);
-  window.addEventListener('load', sync);
-  Array.prototype.forEach.call(track.querySelectorAll('img'), function (img) {
-    img.addEventListener('load', sync);
-    img.addEventListener('error', sync);
-  });
-  sync();
-})();
 
 /* Game-over app card: hidden on iOS (no iOS app yet). The download bar lives in /app-bar.js. */
 (function () {

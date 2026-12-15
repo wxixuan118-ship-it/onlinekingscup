@@ -1,0 +1,15 @@
+{
+  "name": "Kings Cup Online",
+  "short_name": "Kings Cup",
+  "description": "Play Kings Cup online free with a shuffled virtual deck and every card rule on screen.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6c47ff",
+  "icons": [
+    {"src": "/favicon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/favicon-96.png", "sizes": "96x96", "type": "image/png"},
+    {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

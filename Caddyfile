@@ -1,0 +1,30 @@
+{
+	admin off
+	auto_https off
+}
+
+# Cloudflare terminates TLS in front of this container; the platform sets PORT.
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+
+	# Retired pages: real 301s (replaces public/_redirects, which this server never read).
+	@toHome path /kings-cup-card-game /kings-cup-card-game/
+	redir @toHome / 301
+
+	@toRules path /kings-cup-variations /kings-cup-variations/ /kings-cup-drinking-game /kings-cup-drinking-game/ /how-to-play-kings-cup /how-to-play-kings-cup/ /rules-for-kings-cup-game.html
+	redir @toRules /kings-cup-rules/ 301
+
+	@toApp path /party-games-presale /party-games-presale.html /partydeck-waitlist /partydeck-waitlist.html
+	redir @toApp /kings-cup-app/ 301
+
+	redir /ring-of-fire-rules.html /ring-of-fire-rules/ 301
+
+	file_server
+
+	# Serve the site's own 404 page with a real 404 status.
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}
